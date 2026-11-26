@@ -1,7 +1,7 @@
-"""AI service — Abstraction + Inheritance + Polymorphism.
+"""Mood service — Abstraction + Inheritance + Polymorphism.
 
-Abstraction: BaseAIService is abstract (abc). It only says WHAT an
-AI service must do — analyze_mood() and summarize() — not HOW.
+Abstraction: BaseAIService is abstract (abc). It only says WHAT a
+mood service must do — analyze_mood() and summarize() — not HOW.
 You cannot create a BaseAIService object directly.
 
 Inheritance: SimpleAIService and DetailedAIService both inherit
@@ -16,7 +16,7 @@ from abc import ABC, abstractmethod
 
 
 class BaseAIService(ABC):
-    """Abstract parent. Every AI service must implement these methods."""
+    """Abstract parent. Every mood service must implement these methods."""
 
     @abstractmethod
     def analyze_mood(self, text):
@@ -30,11 +30,9 @@ class BaseAIService(ABC):
 
 
 class SimpleAIService(BaseAIService):
-    """Simple rule-based service (console demo only — not Gemini).
+    """Simple rule-based service.
 
     It looks for happy / sad / stressed keywords in the text.
-    In the web version this same BaseAIService is implemented
-    by GeminiAIService using the Gemini API.
     """
 
     _MOOD_WORDS = {
