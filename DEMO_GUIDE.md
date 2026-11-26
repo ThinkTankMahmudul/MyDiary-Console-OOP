@@ -42,7 +42,7 @@ python main.py চালালেন
 ## 3. স্যারকে দেখানোর 5 মিনিটের ডেমো — ঠিক এই অর্ডারে
 
 ### Step 0 — পরিচয় (30 সেকেন্ড, টাইপ করতে হবে না)
-বলুন: "স্যার, এটা MyDiary — AI-powered personal diary-র console version।
+বলুন: "স্যার, এটা MyDiary — personal diary-র console version।
 একই diary idea, শুধু টার্মিনালে চলে, যাতে ৫টা OOP concept পরিষ্কার দেখা যায়।"
 
 ### Step 1 — Demo চালান (1 মিনিট)
@@ -63,11 +63,11 @@ python main.py
 - `1` → Enter (New text entry)
 - Title: `Bismillah`
 - Entry: `Today was a great day, I feel happy.`
-- AI suggestion আসবে: `Happy` → শুধু Enter চাপুন (accept)
+- Mood suggestion আসবে: `Happy` → শুধু Enter চাপুন (accept)
 - `Saved!` দেখাবে
 
 তারপর `4` → Enter — সব এন্ট্রি দেখাবে। আপনার নতুন এন্ট্রিটা ওখানে থাকবে।
-বলুন: "AI মুড সাজেস্ট করে, আমি accept করি — ওয়েব অ্যাপেও একই idea ছিল।"
+বলুন: "Mood suggestion আসে, আমি accept করি।"
 
 ### Step 3 — খোঁজা আর ইনসাইটস (1 মিনিট)
 - `5` → `Happy` → শুধু Happy এন্ট্রিগুলো দেখাবে
@@ -110,15 +110,13 @@ Classes, Encapsulation, Inheritance, Polymorphism, Abstraction — সব PASS�
   Text, Voice, Photo — তিনজনের আউটপুট তিন রকম।
 - **Abstraction কোথায়?** — `BaseAIService` — `abc` দিয়ে বানানো;
   সরাসরি বানানো যায় না, শুধু `analyze_mood()` আর `summarize()`-এর নিয়ম দেয়।
-- **AI কি আসল Gemini?** — না, console-এ keyword-based demo service।
-  ওয়েব version-এ একই `BaseAIService`-এর Gemini implementation আছে।
 
 ## 6. ফাইলগুলো
 
 - `main.py` — মেনু + demo
 - `mydiary/diary_entry.py` — Entry ক্লাসগুলো
 - `mydiary/diary_manager.py` — Add / Search / Insights + JSON save
-- `mydiary/ai_service.py` — Abstract AI service + 2 implementation
+- `mydiary/ai_service.py` — Abstract mood service + 2 implementation
 - `test_oop.py` — 11টা PASS/FAIL চেক
 - `OOP_MAPPING.md` — Viva টেবিল
 - `README.md` — চালানোর নিয়ম
