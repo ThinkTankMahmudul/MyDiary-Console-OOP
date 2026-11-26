@@ -37,7 +37,7 @@ v = VoiceEntry("Walk", "Calm walk", "Calm", duration_seconds=30, transcript="Cal
 p = PhotoEntry("Lunch", "Family lunch", "Happy", photo_path="lunch.jpg", caption="Lunch")
 summaries = [x.get_summary() for x in (e, v, p)]
 check("Polymorphism: get_summary differs per subclass", len(set(summaries)) == 3)
-check("Polymorphism: two AI services, same call, different result",
+check("Polymorphism: two mood services, same call, different result",
       SimpleAIService().summarize("hello world") != DetailedAIService().summarize("hello world"))
 
 # 5. Abstraction: cannot create BaseAIService directly
