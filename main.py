@@ -43,9 +43,9 @@ def show_entries(entries):
 
 
 def ask_mood(ai, content):
-    """AI suggests a mood, the owner decides — same idea as the web app."""
+    """Suggests a mood from the text; the owner decides."""
     suggested = ai.analyze_mood(content)
-    print(f"AI suggestion: {suggested}")
+    print(f"Suggested mood: {suggested}")
     print(f"Moods: {', '.join(MOODS)}")
     choice = input("Accept suggestion? (Enter = yes, or type another mood): ").strip()
     if not choice:
@@ -73,7 +73,7 @@ def run_demo(manager, ai):
     print("\n=== DEMO: polymorphism — same method, different output ===")
     for e in manager.entries:
         print(type(e).__name__, "->", e.get_summary())
-    print("\n=== DEMO: AI service (same interface, two services) ===")
+    print("\n=== DEMO: Mood service (same interface, two services) ===")
     text = "Today was a great day, I feel happy."
     print("SimpleAIService:  ", SimpleAIService().analyze_mood(text), "|", SimpleAIService().summarize(text))
     print("DetailedAIService:", DetailedAIService().analyze_mood(text), "|", DetailedAIService().summarize(text))
