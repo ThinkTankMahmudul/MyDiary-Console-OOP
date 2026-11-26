@@ -1,22 +1,17 @@
-# MyDiary — AI-Powered Personal Diary & Memory Vault (Console Version)
+# MyDiary — Personal Diary & Memory Vault (Console Version)
 
-Python OOP Lab Project — DIU CSE Lab of Java and Python with OOP.
-**Python only. No Java. No web framework. No database. No internet needed.**
+Python OOP Lab Project.
 
-A console-based personal diary where the owner can create, view, search,
-edit (via delete + re-add) and analyse diary entries, voice memories and
-photo memories. Data is saved in `data/diary.json`.
-
-This is the console version of the same MyDiary / MyDimension idea as the
-web app: same diary concept, same moods, same AI-suggests-mood idea —
-simplified so the teacher can run and check it directly in the terminal.
+A console-based personal diary. You can create, view, search and delete
+diary entries, voice memories and photo memories, and see mood insights.
+Data is saved in `data/diary.json`.
 
 ## How to run
 
 ```bash
 python main.py          # interactive menu
-python main.py --demo   # scripted demo, no typing needed (best for viva)
-python test_oop.py      # checks all 5 OOP concepts — all should PASS
+python main.py --demo   # scripted demo, no typing needed
+python test_oop.py      # checks all 5 OOP concepts
 ```
 
 Python 3.10+ is enough. No packages to install.
@@ -41,41 +36,21 @@ Moods: Happy, Calm, Excited, Sad, Stressed, Angry, Thoughtful.
 ```
 mydiary-console-oop/
 ├── main.py                  # console menu + demo mode
-├── test_oop.py              # PASS/FAIL checks for the 5 OOP concepts
+├── test_oop.py              # checks for the 5 OOP concepts
 ├── mydiary/
 │   ├── __init__.py
 │   ├── diary_entry.py       # DiaryEntry, TextEntry, VoiceEntry, PhotoEntry, MediaFile
 │   ├── diary_manager.py     # DiaryManager: add / search / delete / insights / JSON save
-│   └── ai_service.py        # BaseAIService (abstract), SimpleAIService, DetailedAIService
+│   └── ai_service.py        # BaseAIService, SimpleAIService, DetailedAIService
 ├── data/
-│   └── diary.json           # saved entries (created automatically)
+│   └── diary.json           # saved entries
 ├── README.md
-└── OOP_MAPPING.md           # concept -> class -> method table for viva
+└── OOP_MAPPING.md           # concept -> class -> method table
 ```
 
-## How to show it to the teacher
+## How to show it
 
-1. In the lab, open a terminal in this folder and run `python main.py --demo`.
-   It adds 3 entries (text / voice / photo), shows mood insights, and shows
-   polymorphism — the same `get_summary()` call giving a different result
-   for each entry type.
-2. Then run `python main.py` and add one entry live, so the teacher sees
-   the AI mood suggestion and the menu working.
+1. Open a terminal in this folder and run `python main.py --demo`.
+   It adds 3 entries (text / voice / photo) and shows mood insights.
+2. Then run `python main.py` and add one entry live.
 3. Run `python test_oop.py` — 11 checks, all PASS.
-4. Open `OOP_MAPPING.md` for the viva: every concept with its exact
-   class and method.
-
-## Team division (2–3 members)
-
-- Member 1: `DiaryManager` + JSON storage + search / insights
-- Member 2: Entry classes (`DiaryEntry` family) + console menu in `main.py`
-- Member 3: AI service (`BaseAIService` family) + testing + report / presentation
-
-Every member must understand the complete implementation (lab requirement).
-
-## Note on AI
-
-The console `SimpleAIService` is a simple keyword-based demo, not Gemini.
-In the web version of MyDiary the same `BaseAIService` is implemented by
-`GeminiAIService` using the Gemini API. The console version keeps the same
-abstract interface so the OOP design is identical.
