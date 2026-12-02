@@ -6,7 +6,7 @@ Demo: python main.py --demo     (no typing needed, shows all features)
 Menu:
   1. New text entry      2. New voice entry     3. New photo entry
   4. Show all entries    5. Search by mood      6. Search by keyword
-  7. Mood insights       8. Exit
+  7. Mood insights       8. Delete entry        9. Exit
 
 Python only. No Java, no web, no database, no internet needed.
 Data is saved in data/diary.json.
@@ -29,7 +29,8 @@ def show_menu():
     print("5. Search by mood")
     print("6. Search by keyword")
     print("7. Mood insights")
-    print("8. Exit")
+    print("8. Delete entry")
+    print("9. Exit")
 
 
 def show_entries(entries):
@@ -90,7 +91,7 @@ def main():
     print("Hello, welcome back to MyDiary!")
     while True:
         show_menu()
-        choice = input("Choose 1-8: ").strip()
+        choice = input("Choose 1-9: ").strip()
         if choice == "1":
             title = input("Title: ").strip()
             content = input("Write your entry: ").strip()
@@ -138,10 +139,23 @@ def main():
             print("Mood counts:", manager.mood_counts())
             print("Dates with entries:", manager.dates_with_entries())
         elif choice == "8":
+            show_entries(manager.entries)
+            if not manager.entries:
+                continue
+            try:
+                num = int(input("Delete which entry number? ").strip())
+            except ValueError:
+                print("Please type a number.")
+                continue
+            if manager.delete(num):
+                print("Deleted!")
+            else:
+                print("No entry with that number.")
+        elif choice == "9":
             print("Goodbye! Your memories are saved.")
             break
         else:
-            print("Please choose 1-8.")
+            print("Please choose 1-9.")
 
 
 if __name__ == "__main__":
