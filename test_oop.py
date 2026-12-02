@@ -53,6 +53,7 @@ m = DiaryManager(path)
 m.add(TextEntry("Test", "hello", "Happy"))
 check("DiaryManager: add + mood_counts", m.mood_counts().get("Happy") == 1)
 check("DiaryManager: search_by_keyword", len(m.search_by_keyword("hello")) == 1)
+check("DiaryManager: delete removes entry", m.delete(1) and m.total == 0)
 os.remove(path)
 
 print(f"\nAll checks passed. Moods: {', '.join(MOODS)}")
