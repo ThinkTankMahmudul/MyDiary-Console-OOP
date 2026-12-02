@@ -26,7 +26,8 @@ Python 3.10+ is enough. No packages to install.
 5. Search by mood
 6. Search by keyword
 7. Mood insights
-8. Exit
+8. Delete entry
+9. Exit
 ```
 
 Moods: Happy, Calm, Excited, Sad, Stressed, Angry, Thoughtful.
@@ -53,4 +54,4 @@ mydiary-console-oop/
 1. Open a terminal in this folder and run `python main.py --demo`.
    It adds 3 entries (text / voice / photo) and shows mood insights.
 2. Then run `python main.py` and add one entry live.
-3. Run `python test_oop.py` — 11 checks, all PASS.
+3. Run `python test_oop.py` — 12 checks, all PASS.
