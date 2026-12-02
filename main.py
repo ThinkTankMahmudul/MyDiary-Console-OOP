@@ -33,14 +33,20 @@ def show_menu():
     print("9. Exit")
 
 
-def show_entries(entries):
+def show_entries(entries, pause=True):
     if not entries:
         print("No entries yet. Write your first memory (option 1).")
         return
     for i, e in enumerate(entries, start=1):
-        print(f"\n--- {i} ---")
+        print(f"\n--- {i} of {len(entries)} ---")
         print(e.display())
         print("Summary:", e.get_summary())
+        # Many entries scroll off the screen, so pause every 5 entries.
+        if pause and i % 5 == 0 and i < len(entries):
+            try:
+                input("\n--- Press Enter to see the next entries ---")
+            except EOFError:
+                pass
 
 
 def ask_mood(ai, content):
@@ -66,7 +72,7 @@ def run_demo(manager, ai):
                            duration_seconds=45, transcript="Walked in the park, feeling calm."))
     manager.add(PhotoEntry("Family photo", "Photo from lunch", "Happy",
                            photo_path="photos/lunch.jpg", caption="Lunch with family"))
-    show_entries(manager.entries)
+    show_entries(manager.entries, pause=False)
     print("\n=== DEMO: mood insights ===")
     print("Total:", manager.total)
     print("Mood counts:", manager.mood_counts())
