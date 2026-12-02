@@ -22,7 +22,7 @@ Console মানে **টার্মিনাল** — কালো / সা�
 Console-এ ঠিক একই জিনিস:
 ```
 python main.py চালালেন
-→ মেনু আসলো: 1. New text entry  2. New voice entry ... 8. Exit
+→ মেনু আসলো: 1. New text entry  2. New voice entry ... 8. Delete entry  9. Exit
 → 1 টাইপ করে Enter চাপলেন → টাইটেল চাইলো → লিখলেন → সেভ হলো
 ```
 
@@ -73,7 +73,7 @@ python main.py
 - `5` → `Happy` → শুধু Happy এন্ট্রিগুলো দেখাবে
 - `6` → `Bismillah` → কীওয়ার্ড দিয়ে খুঁজবে
 - `7` → Total, Mood counts, Dates দেখাবে
-- `8` → বের হওয়া
+- `9` → বের হওয়া
 
 ### Step 4 — OOP প্রমাণ (1 মিনিট)
 টার্মিনালে লিখুন:
@@ -117,6 +117,6 @@ Classes, Encapsulation, Inheritance, Polymorphism, Abstraction — সব PASS�
 - `mydiary/diary_entry.py` — Entry ক্লাসগুলো
 - `mydiary/diary_manager.py` — Add / Search / Insights + JSON save
 - `mydiary/ai_service.py` — Abstract mood service + 2 implementation
-- `test_oop.py` — 11টা PASS/FAIL চেক
+- `test_oop.py` — 12টা PASS/FAIL চেক
 - `OOP_MAPPING.md` — Viva টেবিল
 - `README.md` — চালানোর নিয়ম
